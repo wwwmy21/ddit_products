@@ -1,0 +1,8 @@
+INDEX VERSION 1.4+D:\A_TeachingMaterial\1git\workspaceSTScode\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+611681611.index
+2464696245.index
+3466113292.index
+1464191481.index
+1173835965.index
+476158078.index
+3759123151.index

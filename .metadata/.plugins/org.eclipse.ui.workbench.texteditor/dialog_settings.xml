@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="true"/>
+		<item key="selection" value=""/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="atta"/>
+			<item value="post-detail-meta"/>
+			<item value="currentMemNo"/>
+			<item value="CURRENT_RCD_NO"/>
+			<item value="style"/>
+			<item value="isAuthenticated"/>
+			<item value="javascript"/>
+			<item value="신고"/>
+			<item value="CURRENT_RCD_NO "/>
+			<item value="authorize "/>
+			<item value="cmntStatus "/>
+			<item value="loadComments"/>
+			<item value="hasRole"/>
+			<item value="0.03"/>
+			<item value="viewport"/>
+		</list>
+		<list key="replacehistory">
+			<item value="cdgr"/>
+			<item value="&apos;M&apos;"/>
+			<item value="&apos;P&apos;"/>
+			<item value="&quot;M&quot;"/>
+			<item value="&quot;P&quot;"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="-535"/>
+		<item key="DIALOG_Y_ORIGIN" value="537"/>
+		<item key="DIALOG_WIDTH" value="322"/>
+		<item key="DIALOG_HEIGHT" value="391"/>
+		<item key="DIALOG_FONT_NAME" value="1|맑은 고딕|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|맑은 고딕"/>
+	</section>
+</section>

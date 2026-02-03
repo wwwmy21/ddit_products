@@ -1,0 +1,47 @@
+0000000000000000000000000000000000000000 399df452b3809d05b38b325423d7be2732dd09bc LeeNari <leenari147@gmail.com> 1767315110 +0900	
+399df452b3809d05b38b325423d7be2732dd09bc fa3e19cf2df0b72c99caf65e38db78ab1ec2fe5d LeeNari <leenari147@gmail.com> 1767317811 +0900	commit: 커밋 했어요
+fa3e19cf2df0b72c99caf65e38db78ab1ec2fe5d 169a387e13d86e9ae849a76f334cc10b1f9cbf44 LeeNari <leenari147@gmail.com> 1767317812 +0900	checkout: moving from feature/nari to feature/nari-develop
+169a387e13d86e9ae849a76f334cc10b1f9cbf44 efe061db0bcd33fd1f4eca46a376784aba39623a LeeNari <leenari147@gmail.com> 1767347718 +0900	commit: 1:1문의 등록 폼 했어요. 아직 첨부파일은 안함.
+efe061db0bcd33fd1f4eca46a376784aba39623a 0a4cc57a9737765fa7725c69dd71b36f42cf05ad nari <leenari147@gmail.com> 1767580183 +0900	commit: [BE]이나리/1:1문의 첨부파일 구현중
+0a4cc57a9737765fa7725c69dd71b36f42cf05ad 360ff50053bbd8b0f041a53a30a608a2ad0e79f2 nari <leenari147@gmail.com> 1768004843 +0900	commit: [be] 이나리/faq는 완성. 1:1문의는 관리자 페이지 작성중
+360ff50053bbd8b0f041a53a30a608a2ad0e79f2 94f4a7eb2b36ea80537af0d1ec854d6f7d7fb55c nari <leenari147@gmail.com> 1768008427 +0900	checkout: moving from feature/nari-develop to 20260110/develop/nari
+94f4a7eb2b36ea80537af0d1ec854d6f7d7fb55c 72c65a2a387c27384bfe900decb782c793b2c3ad nari <leenari147@gmail.com> 1768214114 +0900	commit: 1:1문의 관리자 페이지 작성중. 아직 xml은 수정해야 함.
+72c65a2a387c27384bfe900decb782c793b2c3ad a75a5ad42c5040281bb57c03fd13a3b5f9456c95 nari <leenari147@gmail.com> 1768217137 +0900	checkout: moving from 20260110/develop/nari to 260112/develop/nari
+a75a5ad42c5040281bb57c03fd13a3b5f9456c95 a666e83eb80d4b66c1f43333eb285c7a01264c27 nari <leenari147@gmail.com> 1768294901 +0900	commit: [be] 이나리/1:1문의 관리자 페이지 여전히 하는 중
+a666e83eb80d4b66c1f43333eb285c7a01264c27 4dfb8c56423c54de6a7bdc269c584c65ed024eb7 nari <leenari147@gmail.com> 1768299465 +0900	checkout: moving from 260112/develop/nari to 260113/develop/nari
+4dfb8c56423c54de6a7bdc269c584c65ed024eb7 b4e9bf370efb407d8a53a4fbed1ef1023b617c11 nari <leenari147@gmail.com> 1768380663 +0900	commit: [BE]이나리/1:1문의 xml수정 및 포인트 VO
+b4e9bf370efb407d8a53a4fbed1ef1023b617c11 29de9e4d8835d8e1ccfe15172f540b59238a9a3d nari <leenari147@gmail.com> 1768386950 +0900	checkout: moving from 260113/develop/nari to 260114/develop/nari
+29de9e4d8835d8e1ccfe15172f540b59238a9a3d 8e772ae756b8751b1ec3511ddf41b289f0c50fcf nari <leenari147@gmail.com> 1768467921 +0900	commit: [be]이나리/포인트 일반/관리자페이지
+8e772ae756b8751b1ec3511ddf41b289f0c50fcf e630932be777652d9d7c1d35263e36093e37cdf7 nari <leenari147@gmail.com> 1768468786 +0900	checkout: moving from 260114/develop/nari to 260115/develop/nari
+e630932be777652d9d7c1d35263e36093e37cdf7 ca481d2589e7d113d0dcad578062ea1ce3ea1b06 nari <leenari147@gmail.com> 1768553793 +0900	commit: [be]이나리/포인트 일반회원 페이지 작성중
+ca481d2589e7d113d0dcad578062ea1ce3ea1b06 3435094495f6a019af1c65adfdececbf689332d1 nari <leenari147@gmail.com> 1768554987 +0900	checkout: moving from 260115/develop/nari to 260116/develop/nari
+3435094495f6a019af1c65adfdececbf689332d1 efbc205023f2ed2a7bada74cf0ff89a0fa7d0235 nari <leenari147@gmail.com> 1768813224 +0900	commit: [be]이나리/ 관리자 페이지 일반회원
+efbc205023f2ed2a7bada74cf0ff89a0fa7d0235 f20ef12e525b95a38c036cb70247fe2898049965 nari <leenari147@gmail.com> 1768814017 +0900	checkout: moving from 260116/develop/nari to 260119/develop/nari
+f20ef12e525b95a38c036cb70247fe2898049965 118171b5f47d878c7503971d105dcf038909a57e nari <leenari147@gmail.com> 1768899375 +0900	commit: [be]이나리/관리자 일반회원. 엑셀파일 추가. 그를 위해 pom.xml도 추가했음.
+118171b5f47d878c7503971d105dcf038909a57e 54265db6fc49db7d02ea16ae6e6b48060b953b98 nari <leenari147@gmail.com> 1768902324 +0900	checkout: moving from 260119/develop/nari to 260120/develop/nari
+54265db6fc49db7d02ea16ae6e6b48060b953b98 feb9136e991486e7462fb9d6e30ccbef4ba24b6f nari <leenari147@gmail.com> 1768985856 +0900	commit: [BE]이나리/관리자 - 회원관리 - 일반회원
+feb9136e991486e7462fb9d6e30ccbef4ba24b6f 46928c58dd598c9252dc22d42cab326bc8b13148 nari <leenari147@gmail.com> 1768991409 +0900	checkout: moving from 260120/develop/nari to 260121/develop/nari
+46928c58dd598c9252dc22d42cab326bc8b13148 63c39d2a0363a2332ce0eb5047c6863f6f84da0e nari <leenari147@gmail.com> 1769072697 +0900	commit: [be]이나리/관리자-예약관리-상품리뷰
+63c39d2a0363a2332ce0eb5047c6863f6f84da0e da6f160f9303f006acd6c4d3d20cf8205e0f6cdc nari <leenari147@gmail.com> 1769073920 +0900	checkout: moving from 260121/develop/nari to 260122/develop/nari
+da6f160f9303f006acd6c4d3d20cf8205e0f6cdc 7464d950a1dac1dd33972272e7e80e636bfca989 nari <leenari147@gmail.com> 1769157668 +0900	commit: [be]이나리/관리자 페이지-예약관리-상품리뷰
+7464d950a1dac1dd33972272e7e80e636bfca989 eb522b891e347647bde751d2cc07e93bba137436 nari <leenari147@gmail.com> 1769167736 +0900	checkout: moving from 260122/develop/nari to 260123/develop/nari
+eb522b891e347647bde751d2cc07e93bba137436 3b2265951a52f54b3d7bc5be0ecb4714def9f7aa nari <leenari147@gmail.com> 1769417958 +0900	commit: [BE]이나리/관리자 신고페이지
+3b2265951a52f54b3d7bc5be0ecb4714def9f7aa 56462d24365bdf40d587b81794faf249815837cd nari <leenari147@gmail.com> 1769418785 +0900	checkout: moving from 260123/develop/nari to 260126/develop/nari
+56462d24365bdf40d587b81794faf249815837cd d220fcc872486be8da7f4ef38f6e59af5d1d9c67 nari <leenari147@gmail.com> 1769481105 +0900	commit: [be]이나리/관리자-회원관리-신고관리
+d220fcc872486be8da7f4ef38f6e59af5d1d9c67 c1f82c2997ad218e458981bc4010d878cfd40dbf nari <leenari147@gmail.com> 1769481627 +0900	checkout: moving from 260126/develop/nari to 260127/develop/nari
+c1f82c2997ad218e458981bc4010d878cfd40dbf 9e96967d446c4cc01b484d511fa42ff8be2519eb nari <leenari147@gmail.com> 1769504595 +0900	commit: [BE]이나리/관리자-신고, 일반-신고
+9e96967d446c4cc01b484d511fa42ff8be2519eb e9f245d8916714aee077782e25dc43cdc5c2d2e4 nari <leenari147@gmail.com> 1769506098 +0900	checkout: moving from 260127/develop/nari to 260127/develop/nari2
+e9f245d8916714aee077782e25dc43cdc5c2d2e4 f18b7edd480c63d3c9ab9684f82537e1ae92f64d nari <leenari147@gmail.com> 1769572546 +0900	commit: [be]이나리/신고기능
+f18b7edd480c63d3c9ab9684f82537e1ae92f64d b2be6f79ca2ef9d27e53e958eabb4489d9f8d7c1 nari <leenari147@gmail.com> 1769576790 +0900	checkout: moving from 260127/develop/nari2 to 260128/develop/nari
+b2be6f79ca2ef9d27e53e958eabb4489d9f8d7c1 5858f85eeac95b700d54cec566a2c6dbee297331 nari <leenari147@gmail.com> 1769593771 +0900	commit: [be]이나리/포인트 수정
+5858f85eeac95b700d54cec566a2c6dbee297331 c64702cb7c1f3e3e8cebf9e325547501b7f38173 nari <leenari147@gmail.com> 1769594410 +0900	checkout: moving from 260128/develop/nari to 260128/develop/nari2
+c64702cb7c1f3e3e8cebf9e325547501b7f38173 cb9bdcd81dabcfc08a6b511cb2de090db10fe036 nari <leenari147@gmail.com> 1769647078 +0900	commit: [be]이나리/포인트 페이지 수정
+cb9bdcd81dabcfc08a6b511cb2de090db10fe036 6a3275e06839a5e3b933893e2b27fbe7a47b7d46 nari <leenari147@gmail.com> 1769676679 +0900	commit: [be]이나리/신고-화면수정
+6a3275e06839a5e3b933893e2b27fbe7a47b7d46 4a8a90f1a8cb8ebd15a5484455f93e361b976c7b nari <leenari147@gmail.com> 1769683624 +0900	checkout: moving from 260128/develop/nari2 to 260129/develop/nari
+4a8a90f1a8cb8ebd15a5484455f93e361b976c7b 21a2ccc88d83994e5d52add905f06ab5ecf855d8 nari <leenari147@gmail.com> 1769732009 +0900	commit: [be]이나리/일반회원 포인트 페이지 수정-잔액 나옴
+21a2ccc88d83994e5d52add905f06ab5ecf855d8 e9c6d5e1e605838852b1877eab24a5f719341510 nari <leenari147@gmail.com> 1769733236 +0900	checkout: moving from 260129/develop/nari to 260130/develop/nari
+e9c6d5e1e605838852b1877eab24a5f719341510 526b07c0661817b5dfdc7896b2c04e772d65e3b0 nari <leenari147@gmail.com> 1769748835 +0900	commit: [be]이나리/관리자 신고 페이지-상세모달(원본 보기) 완벽하게 구현되지는 않음. 특히 댓글기능 불완전함.
+526b07c0661817b5dfdc7896b2c04e772d65e3b0 3690a8e8d576715752010a4394f55a38c4297f52 nari <leenari147@gmail.com> 1769757008 +0900	checkout: moving from 260130/develop/nari to 260130/develop/nari2
+3690a8e8d576715752010a4394f55a38c4297f52 1b81e7ede0e316abd8fb8ae7d0bf9093edb116a4 nari <leenari147@gmail.com> 1769764422 +0900	commit: [be]이나리/관리자 신고
+1b81e7ede0e316abd8fb8ae7d0bf9093edb116a4 8ca65b803e35d8e3d4c206f704b65a525dffbed7 nari <leenari147@gmail.com> 1769765428 +0900	checkout: moving from 260130/develop/nari2 to 260130/develop/nari3
+8ca65b803e35d8e3d4c206f704b65a525dffbed7 fc58e7ce553475267448c1aebdf5121f44b7f802 nari <leenari147@gmail.com> 1769766919 +0900	checkout: moving from 260130/develop/nari3 to 260130/develop/nari4

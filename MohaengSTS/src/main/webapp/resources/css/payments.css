@@ -1,0 +1,169 @@
+.w-100 {
+width: 100%;
+}
+
+.h-100 {
+height: 100%;
+}
+
+a {
+text-decoration: none;
+text-align: center;
+}
+
+.wrapper {
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 24px;
+overflow: auto;
+}
+
+.max-w-540 {
+max-width: 540px;
+}
+
+.btn-wrapper {
+padding: 0 24px;
+}
+
+.btn {
+padding: 11px 22px;
+border: none;
+border-radius:  8px;
+
+background-color: #f2f4f6;
+color: #4e5968;
+font-weight: 600;
+font-size: 17px;
+cursor: pointer;
+}
+
+.btn.primary {
+background-color: #3282f6;
+color: #f9fcff;
+}
+
+.text-center {
+text-align: center;
+}
+
+.flex {
+display: flex;
+}
+
+.flex-column {
+display: flex;
+flex-direction: column;
+}
+
+.justify-center {
+justify-content: center;
+}
+
+.justify-between {
+justify-content: space-between;
+}
+
+.align-center {
+align-items: center;
+}
+
+.confirm-loading {
+margin-top: 72px;
+height: 400px;
+justify-content: space-between;
+}
+
+
+.confirm-success {
+display: none;
+margin-top: 72px;
+}
+
+.button-group {
+margin-top: 32px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 16px;
+}
+
+.title {
+margin-top: 32px;
+margin-bottom: 0;
+color: #191f28;
+font-weight: bold;
+font-size: 24px;
+}
+
+.description {
+margin-top: 8px;
+color: #4e5968;
+font-size: 17px;
+font-weight: 500;
+}
+
+.response-section {
+margin-top: 60px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+font-size: 20px;
+}
+
+.response-section .response-label {
+font-weight: 600;
+color: #333d48;
+font-size: 17px;
+}
+
+.response-section .response-text {
+font-weight: 500;
+color: #4e5968;
+font-size: 17px;
+padding-left: 16px;
+word-break: break-word;
+text-align: right;
+}
+
+.color-grey {
+color: #b0b8c1;
+}
+
+/* 공통 컨테이너 */
+.payment-complete, .payment-fail {
+    max-width: 550px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+/* 카드 스타일 */
+.complete-details-card, .fail-details-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #eef2f6;
+    margin-bottom: 30px;
+    position: relative;
+    text-align: left;
+}
+
+/* 성공 포인트 */
+.receipt-top-line {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: #1a7f7f; border-radius: 20px 20px 0 0;
+}
+.complete-icon { color: #1a7f7f; font-size: 60px; margin-bottom: 20px; }
+
+/* 실패 포인트 */
+.complete-icon.fail { color: #e53e3e; }
+.fail-details-card { border-top: 6px solid #e53e3e; }
+
+/* 텍스트 스타일 */
+.detail-row { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.detail-row .label { color: #718096; font-size: 15px; }
+.detail-row .value { font-weight: 600; color: #2d3748; }
+.total-row { border-top: 1px dashed #cbd5e0; padding-top: 20px; margin-top: 20px; }
+.total-row .value { color: #1a7f7f; font-size: 24px; font-weight: 800; }

@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.or.ddit.mohaeng.tripschedule.mapper.ITripScheduleMapper">
+
+<resultMap id="tripScheduleResultMap" type="kr.or.ddit.mohaeng.vo.TripScheduleVO">
+        <id property="schdlNo" column="SCHDL_NO" />
+
+        <result property="memNo"            column="MEM_NO" />
+        <result property="prefNo"           column="PREF_NO" />
+        <result property="startPlaceType"   column="START_PLACE_TYPE" />
+        <result property="startPlaceId"     column="START_PLACE_ID" />
+        <result property="targetPlaceType"  column="TARGET_PLACE_TYPE" />
+        <result property="targetPlaceId"    column="TARGET_PLACE_ID" />
+        <result property="schdlNm"   	    column="SCHDL_NM" />
+        <result property="schdlStatus"      column="SCHDL_STATUS" />
+        <result property="attachNo"      	column="TS_ATTACH_NO" />
+        <result property="linkThumbnail"     column="LINK_THUMBNAIL" />
+        <result property="schdlStartDt"     column="SCHDL_START_DT" />
+        <result property="schdlEndDt"       column="SCHDL_END_DT" />
+        <result property="travelerCnt"      column="TRAVELER_CNT" />
+        <result property="totalBudget"      column="TOTAL_BUDGET" />
+        <result property="aiRecomYn"        column="AI_RECOM_YN" />
+        <result property="publicYn"         column="PUBLIC_YN" />
+        <result property="regDt"            column="TS_REG_DT" />
+        <result property="modDt"            column="TS_MOD_DT" />
+        <result property="bkmkYn"           column="BKMK_YN" />
+        <result property="rgnNo" column="rgnNo"/>
+ 		<result property="rgnNm" column="rgnNm"/>
+
+		<association property="attachFile" resultMap="attachFileDetailMap" />
+
+        <collection property="tripScheduleDetailsList"
+                    resultMap="tripScheduleDetailsResultMap"
+                    notNullColumn="SCHDL_DETAILS_NO" />
+    </resultMap>
+
+    <resultMap id="tripScheduleDetailsResultMap" type="kr.or.ddit.mohaeng.vo.TripScheduleDetailsVO">
+        <id property="schdlDetailsNo" column="SCHDL_DETAILS_NO" />
+        <result property="schdlNo"      column="SCHDL_NO" />
+        <result property="schdlTitle"   column="SCHDL_TITLE" />
+        <result property="schdlStartDt" column="DETAILS_START_DT" />
+        <result property="schdlEndDt"   column="DETAILS_END_DT" />
+        <result property="schdlDt"      column="SCHDL_DT" />
+        <result property="bgColor"      column="BG_COLOR" />
+
+        <collection property="tripSchedulePlaceList"
+                    resultMap="tripSchedulePlaceResultMap"
+                    notNullColumn="SCHDL_PLC_NO" />
+    </resultMap>
+
+    <resultMap id="tripSchedulePlaceResultMap" type="kr.or.ddit.mohaeng.vo.TripSchedulePlaceVO">
+        <id property="schdlPlcNo" column="SCHDL_PLC_NO" />
+        <result property="schdlDetailsNo" column="SCHDL_DETAILS_NO" />
+        <result property="placeType"      column="PLACE_TYPE" />
+        <result property="placeId"        column="PLACE_ID" />
+        <result property="planCost"       column="PLAN_COST" />
+        <result property="placeOrder"     column="PLACE_ORDER" />
+        <result property="placeStartTime" column="PLACE_START_TIME" />
+        <result property="placeEndTime"   column="PLACE_END_TIME" />
+        <result property="allDayYn"       column="ALL_DAY_YN" />
+        <result property="destType"       column="DEST_TYPE" />
+        <result property="destId"         column="DEST_ID" />
+        <result property="moveType"       column="MOVE_TYPE" />
+        <result property="plcNm"       	  column="PLC_NM" />
+
+        <association property="tourPlace" resultMap="tourPlaceResultMap" />
+    </resultMap>
+
+    <resultMap id="tourPlaceResultMap" type="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+    	<id property="plcNo" column="PLC_NO" />
+	    <result property="placeType" column="PLACE_TYPE" />
+        <result property="placeName"      column="PLACE_NAME" />
+	    <result property="plcNm" column="PLC_NM" />
+	    <result property="plcDesc" column="PLC_DESC" />
+	    <result property="plcZip" column="PLC_ZIP" />
+	    <result property="attachNo" column="IMG_ATTACH_NO" />
+	    <result property="latitude" column="LATITUDE" />
+	    <result property="longitude" column="LONGITUDE" />
+	    <result property="operationHours" column="OPERATION_HOURS" />
+	    <result property="plcPrice" column="PLC_PRICE" />
+	    <result property="regId" column="REG_ID" />
+	    <result property="regDt" column="REG_DT" />
+	    <result property="modId" column="MOD_ID" />
+	    <result property="modDt" column="MOD_DT" />
+	    <result property="pclStatusCd" column="PCL_STATUS_CD" />
+	    <result property="popTrvlYn" column="POP_TRVL_YN" />
+	    <result property="defaultImg" column="DEFAULT_IMG" />
+	    <result property="plcAddr1" column="PLC_ADDR1" />
+	    <result property="plcAddr2" column="PLC_ADDR2" />
+	    <result property="rating" column="RATING" />
+	    <result property="fullNm" column="FULL_NM" />
+	</resultMap>
+
+	<resultMap id="attachFileDetailMap" type="kr.or.ddit.mohaeng.vo.AttachFileDetailVO">
+		<id property="fileNo" column="FILE_NO"/>
+		<result property="fileNo" column="FILE_NO"/>
+		<result property="attachNo" column="ATTACH_NO" />
+		<result property="fileName" column="FILE_NAME" />
+		<result property="fileOriginalName" column="FILE_ORIGINAL_NAME" />
+		<result property="fileExt" column="FILE_EXT" />
+		<result property="fileSize" column="FILE_SIZE" />
+		<result property="filePath" column="FILE_PATH" />
+		<result property="fileGbCd" column="FILE_GB_CD" />
+		<result property="mimyType" column="MIMN_TYPE" />
+		<result property="useYn" column="USE_YN" />
+		<result property="regId" column="REG_ID" />
+		<result property="regDt" column="REG_DT" />
+	</resultMap>
+
+    <!-- with로 바꾸기 -->
+    <sql id="tripScheduleColumns">
+    	 	  TS.SCHDL_NO
+		    , TS.MEM_NO
+		    , TP.RGN_NO AS rgnNo
+		    , TS.PREF_NO
+		    , TS.START_PLACE_TYPE
+		    , TS.START_PLACE_ID
+		    , TS.TARGET_PLACE_TYPE
+		    , TS.TARGET_PLACE_ID
+		    , TS.SCHDL_NM
+		    , TS.SCHDL_STATUS
+		    , TS.ATTACH_NO		  AS TS_ATTACH_NO
+		    , (SELECT FILE_PATH FROM ATTACH_FILE_DETAIL FD WHERE TS.ATTACH_NO = FD.ATTACH_NO) AS FILE_PATH
+			, TS.LINK_THUMBNAIL
+		    , TS.SCHDL_START_DT
+		    , TS.SCHDL_END_DT
+		    , TS.TRAVELER_CNT
+		    , TS.TOTAL_BUDGET
+		    , TS.AI_RECOM_YN
+		    , TS.PUBLIC_YN
+		    , TS.REG_DT           AS TS_REG_DT
+		    , TO_CHAR(TS.MOD_DT, 'yyyy-MM-dd') AS TS_MOD_DT
+
+		    , TSD.SCHDL_DETAILS_NO
+		    , TSD.SCHDL_TITLE
+		    , TSD.SCHDL_START_DT  AS DETAILS_START_DT
+		    , TSD.SCHDL_END_DT    AS DETAILS_END_DT
+		    , TSD.SCHDL_DT
+		    , TSD.BG_COLOR
+
+		    , TSP.SCHDL_PLC_NO
+		    , TSP.PLACE_TYPE
+		    , TSP.PLACE_ID
+		    , TSP.PLAN_COST
+		    , TSP.PLACE_ORDER
+		    , TSP.PLACE_START_TIME
+		    , TSP.PLACE_END_TIME
+		    , TSP.ALL_DAY_YN
+		    , TSP.DEST_TYPE
+		    , TSP.DEST_ID
+		    , TSP.MOVE_TYPE
+		    , (SELECT TP.PLC_NM FROM TOUR_PLACE TP WHERE TP.PLC_NO = TSP.DEST_ID) AS PLC_NM
+		    , (SELECT CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END 
+	             FROM BOOKMARK B 
+	            WHERE B.CONTENT_ID = TS.SCHDL_NO 
+	              AND B.MEM_NO = #{memNo}
+	              AND B.CONTENT_TYPE = 'SCHEDULE'
+	              AND B.DEL_YN != 'Y'
+	           ) AS BKMK_YN
+	        , TP.PLC_NO
+        	, TP.RGN_NO
+        	, TP.PLACE_TYPE
+			, (SELECT CONTENT_TYPE_NAME FROM TOUR_CONTENT_TYPE CT WHERE CT.CONTENT_TYPE_ID = TP.PLACE_TYPE) AS PLACE_NAME
+        	, TP.PLC_NM
+        	, TP.PLC_DESC
+        	, TP.PLC_ZIP
+        	, TP.ATTACH_NO AS IMG_ATTACH_NO
+        	, TP.LATITUDE
+        	, TP.LONGITUDE
+        	, TP.OPERATION_HOURS
+        	, TP.PLC_PRICE
+        	, TP.REG_ID
+        	, TP.REG_DT
+        	, TP.MOD_ID
+        	, TP.MOD_DT
+        	, TP.PCL_STATUS_CD
+        	, TP.POP_TRVL_YN
+        	, TP.DEFAULT_IMG
+        	, TP.PLC_ADDR1
+        	, TP.PLC_ADDR2
+    </sql>
+
+    <select id="selectTripScheduleList" parameterType="int" resultMap="tripScheduleResultMap">
+        SELECT <include refid="tripScheduleColumns"/>
+		  FROM TRIP_SCHEDULE TS
+		  LEFT JOIN TRIP_SCHEDULE_DETAILS TSD
+		    ON TS.SCHDL_NO = TSD.SCHDL_NO
+		  LEFT JOIN TRIP_SCHEDULE_PLACE TSP
+		    ON TSD.SCHDL_DETAILS_NO = TSP.SCHDL_DETAILS_NO
+		  LEFT JOIN TOUR_PLACE TP
+		    ON TSP.PLACE_ID = TP.PLC_NO
+		  LEFT JOIN REGION RG
+		  	ON RG.RGN_NO = TP.RGN_NO
+		 WHERE TS.MEM_NO = #{memNo}
+		   AND TS.DEL_YN != 'Y'
+		 ORDER BY TS.REG_DT DESC
+		 		, TSD.SCHDL_DT ASC
+		     	, TSP.PLACE_ORDER ASC
+    </select>
+
+    <select id="selectTripSchedule" parameterType="kr.or.ddit.mohaeng.vo.TripScheduleVO" resultMap="tripScheduleResultMap">
+        SELECT <include refid="tripScheduleColumns"/>
+        	 , NVL(TRUNC((SELECT AVG(RATING) FROM TOUR_PLACE_REVIEW PV WHERE PV.PLC_NO = TP.PLC_NO), 1), 0) AS RATING
+        	 , (SELECT FULL_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = TP.LDONG_REGN_CD 
+				   AND LDC.LDONG_SIGNGU_CD = TP.LDONG_SIGNGU_CD
+				 ) AS FULL_NM
+		  FROM TRIP_SCHEDULE TS
+		  LEFT JOIN TRIP_SCHEDULE_DETAILS TSD
+		    ON TS.SCHDL_NO = TSD.SCHDL_NO
+		  LEFT JOIN TRIP_SCHEDULE_PLACE TSP
+		    ON TSD.SCHDL_DETAILS_NO = TSP.SCHDL_DETAILS_NO
+		  LEFT JOIN TOUR_PLACE TP
+		    ON TSP.PLACE_ID = TP.PLC_NO
+		 WHERE TS.MEM_NO = #{memNo}
+		   AND TS.SCHDL_NO = #{schdlNo}
+		 ORDER BY TSD.SCHDL_DT ASC
+		     	, TSP.PLACE_ORDER ASC
+    </select>
+
+	<select id="selectRegionList" resultType="kr.or.ddit.util.Params">
+		SELECT RGN_NO
+			 , RGN_NO AS CODE
+			 , RGN_NM
+			 , RGN_NM AS NAME
+			 , RGN_DETAIL
+			 , RGN_DETAIL AS SUB
+			 , RGN_DESC
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , POP_RGN_YN
+		  FROM REGION
+	</select>
+
+	<select id="selectPopRegionList" resultType="kr.or.ddit.util.Params">
+		SELECT RGN_NO
+			 , RGN_NO AS CODE
+			 , RGN_NM
+			 , RGN_NM AS NAME
+			 , RGN_DETAIL
+			 , RGN_DETAIL AS SUB
+			 , RGN_DESC
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , POP_RGN_YN
+		  FROM REGION
+		 WHERE POP_RGN_YN = 'Y'
+	</select>
+
+	<select id="selectTourPlaceList" resultType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+		  FROM TOUR_PLACE
+	</select>
+
+	<select id="searchRegion" resultType="kr.or.ddit.util.Params" parameterType="kr.or.ddit.util.Params">
+		SELECT RGN_NO
+			 , RGN_NO AS CODE
+			 , RGN_NM
+			 , RGN_NM AS NAME
+			 , RGN_DETAIL
+			 , RGN_DETAIL AS SUB
+			 , RGN_DESC
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , POP_RGN_YN
+		  FROM REGION
+		 WHERE RGN_NO = #{rgnNo}
+	</select>
+
+	<update id="mergeSearchTourPlace" parameterType="java.util.List">
+	MERGE INTO TOUR_PLACE T
+	      USING (
+	          <foreach collection="list" item="item" separator="UNION ALL">
+	              SELECT #{item.plcNo}     AS PLC_NO
+	                   , #{item.rgnNo}     AS RGN_NO
+	                   , #{item.placeType} AS PLACE_TYPE
+	                   , #{item.plcNm}     AS PLC_NM
+	                   , #{item.plcZip}    AS PLC_ZIP
+	                   , #{item.plcAddr1}  AS PLC_ADDR1
+	                   , #{item.plcAddr2}  AS PLC_ADDR2
+	                   , #{item.latitude}  AS LATITUDE
+	                   , #{item.longitude} AS LONGITUDE
+	                   , #{item.regId}     AS REG_ID
+	                   , #{item.defaultImg} AS DEFAULT_IMG
+	                   , #{item.ldongRegnCd} AS LDONG_REGN_CD
+	                   , #{item.ldongSignguCd} AS LDONG_SIGNGU_CD
+	              FROM DUAL
+	          </foreach>
+	      ) S
+	      ON (T.PLC_NO = S.PLC_NO)
+	      WHEN MATCHED THEN
+	          UPDATE SET
+	                T.RGN_NO      = S.RGN_NO
+	              , T.PLACE_TYPE  = S.PLACE_TYPE
+	              , T.PLC_NM      = S.PLC_NM
+	              , T.PLC_ZIP     = S.PLC_ZIP
+	              , T.PLC_ADDR1   = S.PLC_ADDR1
+	              , T.PLC_ADDR2   = S.PLC_ADDR2
+	              , T.LATITUDE    = S.LATITUDE
+	              , T.LONGITUDE   = S.LONGITUDE
+	              , T.DEFAULT_IMG = S.DEFAULT_IMG
+	              , T.MOD_ID	  = S.REG_ID
+	              , T.MOD_DT      = SYSDATE
+	              , T.LDONG_REGN_CD   = S.LDONG_REGN_CD
+	              , T.LDONG_SIGNGU_CD = S.LDONG_SIGNGU_CD
+	            WHEN NOT MATCHED THEN
+	          INSERT (
+	                PLC_NO
+	              , RGN_NO
+	              , PLACE_TYPE
+	              , PLC_NM
+	              , PLC_ZIP
+	              , PLC_ADDR1
+	              , PLC_ADDR2
+	              , LATITUDE
+	              , LONGITUDE
+	              , REG_ID
+	              , DEFAULT_IMG
+	              , REG_DT
+	              , LDONG_REGN_CD
+	              , LDONG_SIGNGU_CD
+	          ) VALUES (
+	                S.PLC_NO
+	              , S.RGN_NO
+	              , S.PLACE_TYPE
+	              , S.PLC_NM
+	              , S.PLC_ZIP
+	              , S.PLC_ADDR1
+	              , S.PLC_ADDR2
+	              , S.LATITUDE
+	              , S.LONGITUDE
+	              , S.REG_ID
+	              , S.DEFAULT_IMG
+	              , SYSDATE
+	              , S.LDONG_REGN_CD
+	              , S.LDONG_SIGNGU_CD
+	          )
+	</update>
+
+	<select id="searchPlaceDetail" parameterType="kr.or.ddit.mohaeng.vo.TourPlaceVO" resultType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , (SELECT TCT.CONTENT_TYPE_NAME FROM TOUR_CONTENT_TYPE TCT WHERE TCT.CONTENT_TYPE_ID  = P.PLACE_TYPE) AS PLACE_TYPE_NAME
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+			 , (SELECT LDONG_REGN_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = P.LDONG_REGN_CD 
+				 GROUP BY LDONG_REGN_NM
+				) AS LDONG_REGN_NM
+			 , LDONG_SIGNGU_CD
+			 , (SELECT LDONG_SIGNGU_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = P.LDONG_REGN_CD 
+				   AND LDC.LDONG_SIGNGU_CD = P.LDONG_SIGNGU_CD
+				 ) AS LDONG_SIGNGU_NM
+			 , (SELECT FULL_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = P.LDONG_REGN_CD 
+				   AND LDC.LDONG_SIGNGU_CD = P.LDONG_SIGNGU_CD
+				 ) AS FULL_NM
+		  FROM TOUR_PLACE P
+		 WHERE PLC_NO = #{plcNo}
+	</select>
+
+	<update id="saveTourPlacInfo" parameterType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		UPDATE TOUR_PLACE
+		   SET PLC_DESC = #{plcDesc}
+			 , OPERATION_HOURS = #{operationHours}
+			 , PLC_PRICE = #{plcPrice}
+		 WHERE PLC_NO = #{plcNo}
+	</update>
+
+	<insert id="insertTripSchedule" parameterType="kr.or.ddit.mohaeng.vo.TripScheduleVO">
+		<selectKey keyProperty="schdlNo" resultType="int" order="BEFORE">
+	        SELECT NVL(MAX(SCHDL_NO)+1, 1) FROM TRIP_SCHEDULE
+	    </selectKey>
+		INSERT INTO TRIP_SCHEDULE (
+		       SCHDL_NO
+		     , MEM_NO
+		     , PREF_NO
+		     , START_PLACE_TYPE
+		     , START_PLACE_ID
+		     , TARGET_PLACE_TYPE
+		     , TARGET_PLACE_ID
+		     , SCHDL_NM
+		     , SCHDL_STATUS
+		     , SCHDL_START_DT
+		     , SCHDL_END_DT
+		     , TRAVELER_CNT
+		     , TOTAL_BUDGET
+		     , AI_RECOM_YN
+		     , PUBLIC_YN
+		     , REG_DT
+		     , MOD_DT
+		     , DEL_YN
+			 ) VALUES (
+			   #{schdlNo}
+			 , #{memNo}
+			 , #{prefNo, jdbcType=INTEGER}
+			 , #{startPlaceType}
+			 , #{startPlaceId}
+			 , #{targetPlaceType}
+			 , #{targetPlaceId}
+			 , #{schdlNm}
+			 , #{schdlStatus}
+			 , #{schdlStartDt}
+			 , #{schdlEndDt}
+			 , #{travelerCnt}
+			 , #{totalBudget}
+			 , #{aiRecomYn}
+			 , #{publicYn}
+			 , sysdate
+			 , sysdate
+			 , 'N'
+			 )
+	</insert>
+
+	<insert id="insertTripScheduleDetails" parameterType="kr.or.ddit.mohaeng.vo.TripScheduleDetailsVO">
+		<selectKey keyProperty="schdlDetailsNo" resultType="int" order="BEFORE">
+	        SELECT NVL(MAX(SCHDL_DETAILS_NO) + 1, 1) FROM TRIP_SCHEDULE_DETAILS
+	    </selectKey>
+		INSERT INTO TRIP_SCHEDULE_DETAILS (
+			   SCHDL_DETAILS_NO
+			 , SCHDL_NO
+			 , SCHDL_TITLE
+			 , SCHDL_START_DT
+			 , SCHDL_END_DT
+			 , SCHDL_DT
+			 ) VALUES (
+			   #{schdlDetailsNo}
+			 , #{schdlNo}
+			 , #{schdlTitle}
+			 , TO_CHAR(TO_DATE(#{schdlStartDt}, 'YYYY-MM-DD') + (#{schdlDt}-1), 'YYYY-MM-DD')
+			 , TO_CHAR(TO_DATE(#{schdlStartDt}, 'YYYY-MM-DD') + (#{schdlDt}), 'YYYY-MM-DD')
+			 , #{schdlDt}
+			 )
+	</insert>
+
+	<insert id="insertTripSchedulePlace" parameterType="kr.or.ddit.mohaeng.vo.TripSchedulePlaceVO">
+		<selectKey keyProperty="schdlPlcNo" resultType="int" order="BEFORE">
+	        SELECT NVL(MAX(SCHDL_PLC_NO) + 1, 1) FROM TRIP_SCHEDULE_PLACE
+	    </selectKey>
+		INSERT INTO TRIP_SCHEDULE_PLACE (
+			   SCHDL_PLC_NO
+			 , SCHDL_DETAILS_NO
+			 , PLACE_TYPE
+			 , PLACE_ID
+			 , PLACE_ORDER
+			 , PLACE_START_TIME
+			 , PLACE_END_TIME
+			 , ALL_DAY_YN
+			 , DEST_TYPE
+			 , DEST_ID
+<!-- 			 , MOVE_TYPE -->
+			 , PLAN_COST
+			 ) VALUES (
+			   #{schdlPlcNo}
+			 , #{schdlDetailsNo}
+			 , #{placeType}
+			 , #{placeId}
+			 , #{placeOrder}
+			 , #{placeStartTime}
+			 , #{placeEndTime}
+			 , #{allDayYn}
+			 , #{placeType}
+			 , #{placeId}
+<!-- 			 , :v10 -->
+			 , #{planCost}
+			 )
+	</insert>
+
+	<update id="deleteTripSchedule" parameterType="int">
+		UPDATE TRIP_SCHEDULE
+		   SET DEL_YN = 'Y'
+			 , DEL_DT = SYSDATE
+		 WHERE SCHDL_NO = #{schdlNo}
+	</update>
+
+	<update id="updateTripSchedule" parameterType="kr.or.ddit.mohaeng.vo.TripScheduleVO">
+		UPDATE TRIP_SCHEDULE
+		   SET START_PLACE_TYPE 	= #{startPlaceType}
+		     , START_PLACE_ID		= #{startPlaceId}
+		     , TARGET_PLACE_TYPE	= #{targetPlaceType}
+		     , TARGET_PLACE_ID      = #{targetPlaceId}
+		     , SCHDL_NM             = #{schdlNm}
+		     , SCHDL_START_DT       = #{schdlStartDt}
+		     , SCHDL_END_DT         = #{schdlEndDt}
+		     , TRAVELER_CNT         = #{travelerCnt}
+		     , TOTAL_BUDGET         = #{totalBudget}
+		     , PUBLIC_YN            = #{publicYn}
+		     , MOD_DT               = sysdate
+		 WHERE SCHDL_NO = #{schdlNo}
+	</update>
+
+	<delete id="deleteScheduleDetails" parameterType="int">
+		DELETE FROM TRIP_SCHEDULE_DETAILS
+		 WHERE SCHDL_NO = #{schdlNo}
+	</delete>
+
+	<delete id="deleteSchedulePlace" parameterType="int">
+		DELETE FROM TRIP_SCHEDULE_PLACE
+		 WHERE SCHDL_DETAILS_NO IN (SELECT SCHDL_DETAILS_NO
+									  FROM TRIP_SCHEDULE_DETAILS
+									 WHERE SCHDL_NO = #{schdlNo}
+									)
+	</delete>
+
+	<select id="checkBookmarkExists" parameterType="kr.or.ddit.util.Params" resultType="int">
+		SELECT COUNT(*)
+	     FROM BOOKMARK
+	    WHERE MEM_NO = #{memNo}
+	      AND CONTENT_TYPE = 'SCHEDULE'
+      	  AND CONTENT_ID = #{schdlNo}
+      	  AND DEL_YN != 'Y'
+	</select>
+
+	<insert id="insertBookmark" parameterType="kr.or.ddit.util.Params">
+		<selectKey keyProperty="bmkNo" resultType="int" order="BEFORE">
+	        SELECT SEQ_BOOKMARK.NEXTVAL FROM DUAL
+	    </selectKey>
+	    INSERT INTO BOOKMARK (
+			BMK_NO,
+			CONTENT_TYPE,
+			MEM_NO,
+			CONTENT_ID,
+			DEL_YN,
+			REG_DT
+	    ) VALUES (
+	   		  #{bmkNo}
+	   		, 'SCHEDULE'
+	        , #{memNo}
+	        , #{schdlNo}
+	        , 'N'
+	        , SYSDATE
+	    )
+	</insert>
+	
+	<update id="deleteBookmark" parameterType="kr.or.ddit.util.Params">
+	   UPDATE BOOKMARK
+	      SET DEL_YN = 'Y'
+	       , DEL_DT = SYSDATE
+	    WHERE MEM_NO = #{memNo}
+	      AND CONTENT_TYPE = 'SCHEDULE'
+      	  AND CONTENT_ID = #{schdlNo}
+      	  AND DEL_YN != 'Y'
+	</update>
+	
+	<update id="updateScheduleThumbnail" parameterType="kr.or.ddit.mohaeng.tripschedule.controller.TripScheduleController$ThumbnailData">
+		UPDATE TRIP_SCHEDULE
+		   SET
+		   	<if test='defaultYn eq "Y"'>
+		   	   ATTACH_NO = null
+			 , LINK_THUMBNAIL = #{linkThumbnail}
+		   	</if>
+		   	<if test='defaultYn eq "N"'>
+		   	   ATTACH_NO = #{attachNo}
+			 , LINK_THUMBNAIL = null
+		   	</if>
+		 WHERE SCHDL_NO = #{schdlNo}
+	</update>
+
+	<select id="tourContentList" resultType="kr.or.ddit.util.Params">
+		select CONTENT_TYPE_ID
+			 , CONTENT_TYPE_NAME
+		  FROM TOUR_CONTENT_TYPE
+	</select>
+
+	<update id="scheduleOngoing" parameterType="int">
+		UPDATE TRIP_SCHEDULE
+		  SET SCHDL_STATUS = 'ONGOING'
+	 <![CDATA[
+		WHERE TO_DATE(SCHDL_START_DT) <= SYSDATE
+		  AND TO_DATE(SCHDL_END_DT) >= SYSDATE
+		   ]]>
+	</update>
+
+	<update id="scheduleCompleted" parameterType="int">
+		UPDATE TRIP_SCHEDULE
+		   SET SCHDL_STATUS = 'COMPLETED'
+	 <![CDATA[
+		 WHERE TO_DATE(SCHDL_END_DT) < SYSDATE
+		   ]]>
+	</update>
+
+	<select id="selectPopularPlaceList" resultType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+		  FROM TOUR_PLACE
+		 WHERE POP_TRVL_YN = 'Y'
+		   AND PLC_NO IN
+		<foreach item="tourPlace" collection="tourPlaceList" open="(" separator="," close=")">
+			#{tourPlace.contentid}
+		</foreach>
+	</select>
+
+	<select id="searchTourPlaceList" parameterType="int" resultMap="tourPlaceResultMap">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+		  FROM TOUR_PLACE TP
+		 WHERE RGN_NO = #{rgnNo}
+		   AND PLC_DESC != null
+		   AND (SELECT COUNT(*) FROM TOUR_PLACE_KEYWORD K WHERE TP.PLC_NO = K.PLC_NO) > 0
+	</select>
+
+	<select id="selectTargetPlaceList" resultMap="tourPlaceResultMap">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+		  FROM TOUR_PLACE TP
+		 WHERE PLC_DESC IS NULL
+	</select>
+
+	<select id="selectTripStyleList" resultType="kr.or.ddit.util.Params">
+		SELECT C2.CD_NAME AS STYLE_CAT
+		     , TSTY.STYLE_CAT_CD
+		     , C1.CD_NAME AS STYLE
+		     , TSTY.STYLE_CD
+		  FROM TRIP_STYLE TSTY
+		 INNER JOIN CODE C1
+			ON TSTY.STYLE_CD = C1.CD
+		 INNER JOIN CODE C2
+			ON TSTY.STYLE_CAT_CD = C2.CD
+		<if test='tripStyleCatList != null'>
+		 WHERE STYLE_CAT_CD IN
+			<foreach item="tripStyleCat" collection="tripStyleCatList" open="(" separator="," close=")">
+				#{tripStyleCat}
+			</foreach>
+		</if>
+	</select>
+
+	<select id="searchEmptyStyleKeywordPlace" resultType="kr.or.ddit.util.Params">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+		  FROM TOUR_PLACE P
+		 WHERE (select COUNT(*) FROM TOUR_PLACE_KEYWORD PK WHERE P.PLC_NO = PK.PLC_NO) = 0
+		   AND PLC_DESC != '-'
+	</select>
+
+	<insert id="insertTourKeywords" parameterType="java.util.List">
+	    INSERT INTO TOUR_PLACE_KEYWORD (
+	        PLC_KWD_NO,
+	        PLC_NO,
+	        PLC_KWD_CD,
+	        REG_DT
+	    )
+	    SELECT SQL_TOUR_PLACE_KEYWORD.NEXTVAL, TPK.*
+	    FROM (
+	        <foreach collection="list" item="item" separator="UNION ALL">
+	            <foreach collection="item.styles" item="style" separator="UNION ALL">
+	                SELECT
+	                    #{item.plcNo} AS PLC_NO,
+	                    #{style} AS PLC_KWD_CD,
+	                    SYSDATE AS REG_DT
+	                FROM DUAL
+	            </foreach>
+	        </foreach>
+	    ) TPK
+	</insert>
+
+	<select id="selectStyleMatchPlace" resultType="kr.or.ddit.mohaeng.vo.TourPlaceVO" parameterType="kr.or.ddit.util.Params">
+		SELECT P.PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , (SELECT TCT.CONTENT_TYPE_NAME FROM TOUR_CONTENT_TYPE TCT WHERE TCT.CONTENT_TYPE_ID  = P.PLACE_TYPE) AS PLACE_TYPE_NAME
+			 , PLC_NM
+			 , PLC_DESC 
+			 , PLC_ZIP
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , LDONG_REGN_CD
+			 , DEFAULT_IMG
+			 , (SELECT LDONG_REGN_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = P.LDONG_REGN_CD 
+				 GROUP BY LDONG_REGN_NM
+				) AS LDONG_REGN_NM
+			 , LDONG_SIGNGU_CD
+			 , (SELECT LDONG_SIGNGU_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = P.LDONG_REGN_CD 
+				   AND LDC.LDONG_SIGNGU_CD = P.LDONG_SIGNGU_CD
+				 ) AS LDONG_SIGNGU_NM
+			 , (SELECT FULL_NM 
+				  FROM LEGAL_DONG_CODE LDC 
+				 WHERE LDC.LDONG_REGN_CD = P.LDONG_REGN_CD 
+				   AND LDC.LDONG_SIGNGU_CD = P.LDONG_SIGNGU_CD
+				 ) AS FULL_NM
+		  FROM TOUR_PLACE P
+         WHERE RGN_NO = #{rgnNo}
+           AND	(SELECT COUNT(*) FROM TOUR_PLACE_KEYWORD TPK
+                 INNER JOIN TRIP_STYLE TSTY
+                    ON TPK.PLC_KWD_CD = TSTY.STYLE_CD
+                 WHERE P.PLC_NO = TPK.PLC_NO
+                   AND TSTY.STYLE_CAT_CD IN
+					<if test="tripStyleCatList != null and tripStyleCatList.length > 0">
+					    <foreach item="tripStyleCat" collection="tripStyleCatList" open="(" separator="," close=")">
+					        #{tripStyleCat}
+					    </foreach>
+					</if>
+					<if test="tripStyleCatList == null or tripStyleCatList.length == 0">
+					    ('')
+					</if>
+            	) > 0
+            AND LDONG_REGN_CD IS NOT NULL
+            AND P.PLACE_TYPE IN ('12', '14', '28', '32', '38', '39')
+            AND P.PLC_DESC != '-'
+            AND P.DEFAULT_IMG IS NOT NULL
+	</select>
+	
+	<select id="emptyLdongRegnPlace" parameterType="kr.or.ddit.util.Params">
+		SELECT PLC_NO
+			 , RGN_NO
+			 , PLACE_TYPE
+			 , PLC_NM
+			 , PLC_DESC
+			 , PLC_ZIP
+			 , ATTACH_NO
+			 , LATITUDE
+			 , LONGITUDE
+			 , OPERATION_HOURS
+			 , PLC_PRICE
+			 , REG_ID
+			 , REG_DT
+			 , MOD_ID
+			 , MOD_DT
+			 , PCL_STATUS_CD
+			 , POP_TRVL_YN
+			 , DEFAULT_IMG
+			 , PLC_ADDR1
+			 , PLC_ADDR2
+			 , LDONG_REGN_CD
+			 , LDONG_SIGNGU_CD
+		  FROM TOUR_PLACE
+		 WHERE LDONG_REGN_CD IS NULL
+		    OR LDONG_SIGNGU_CD IS NULL
+	</select>
+	
+	<update id="updateLDongPlace" parameterType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		UPDATE TOUR_PLACE
+		   SET LDONG_REGN_CD = #{ldongRegnCd}
+			 , LDONG_SIGNGU_CD = #{ldongSignguCd}
+		 WHERE PLC_NO = #{plcNo}
+	</update>
+	
+	<select id="emptyDefaultImg" parameterType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		SELECT PLC_NO 
+		 FROM TOUR_PLACE
+		WHERE DEFAULT_IMG IS NULL
+	</select>
+	
+	<update id="updateDefaultImg" parameterType="kr.or.ddit.mohaeng.vo.TourPlaceVO">
+		UPDATE TOUR_PLACE
+		   SET DEFAULT_IMG = #{defaultImg}
+		 WHERE PLC_NO = #{plcNo}
+	</update>
+</mapper>

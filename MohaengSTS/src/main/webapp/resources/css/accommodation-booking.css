@@ -1,0 +1,851 @@
+@charset "UTF-8";
+
+/* 토스 테스트 환경 알림 숨기기 */
+body.demo [role="alert"] {
+  display: none !important;
+}
+
+.bmw6m0.vixore0 {
+  display: none !important;
+}
+
+div[aria-describedby^="radix-"] {
+  display: none !important;
+}
+
+.payment-container {
+    width: 100%;
+    overflow: hidden;    /* 이 안에서 위로 밀려난 부분은 모두 잘려 나갑니다 */
+    position: relative;
+    /* 상단 여백을 조금 주어 '결제 수단' 제목과 너무 붙지 않게 조절 */
+    padding-top: 5px; 
+}
+
+#payment-method {
+    /* 수치를 -145px 정도로 높여보세요. */
+    /* 글자가 아예 안 보일 때까지 -5px씩 조절하는 것이 팁입니다. */
+    margin-top: -145px !important; 
+    
+    /* 혹시 모를 레이아웃 깨짐 방지 */
+    display: block;
+}
+
+/* 결제 사이드 바 */
+.booking-summary {
+    position: sticky;
+    top: 100px; /* 헤더 높이에 맞춰 조절 */
+    height: fit-content;
+}
+
+.summary-row.total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.summary-row.total .summary-value {
+    color: var(--primary-color); /* #1a7f7f */
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.btn-booking-submit {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.btn-booking-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(26, 127, 127, 0.3);
+}
+
+.accommodation-summary-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.accommodation-summary-image {
+    flex-shrink: 0;
+}
+
+.accommodation-summary-image img {
+    width: 180px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.accommodation-summary-info {
+    flex: 1;
+}
+
+.accommodation-summary-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.accommodation-summary-rating i {
+    color: #fbbf24;
+}
+
+.accommodation-summary-rating span {
+    font-weight: 600;
+    color: #333;
+}
+
+.accommodation-summary-rating .review-count {
+    color: var(--gray-medium);
+    font-weight: 400;
+}
+
+.accommodation-summary-info h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.accommodation-summary-address {
+    font-size: 14px;
+    color: var(--gray-dark);
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.accommodation-summary-address i {
+    color: var(--primary-color);
+}
+
+.accommodation-summary-amenities {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.accommodation-summary-amenities .amenity {
+    font-size: 13px;
+    color: var(--gray-dark);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.accommodation-summary-amenities .amenity i {
+    color: var(--primary-color);
+}
+
+/* 객실 정보 카드 */
+.room-info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.room-info-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* 객실 사진 갤러리 */
+.room-gallery {
+    margin-bottom: 16px;
+}
+
+.room-gallery-main {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.room-gallery-main img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.room-gallery-main img:hover {
+    transform: scale(1.02);
+}
+
+.room-gallery-expand {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    juify-content: center;
+    transition: background 0.2s;
+}
+
+.room-gallery-expand:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.room-gallery-thumbs {
+    display: flex;
+    gap: 8px;
+}
+
+.room-thumb {
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.room-thumb.active {
+    border-color: var(--primary-color);
+}
+
+.room-thumb:hover {
+    opacity: 0.8;
+}
+
+.room-thumb img {
+    width: 100%;
+    height: 60px;
+    object-fit: cover;
+}
+
+/* 객실 이미지 모달 */
+.room-image-viewer {
+    position: relative;
+    background: #000;
+}
+
+.room-image-viewer img {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+.room-image-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #333;
+    transition: all 0.2s;
+    z-index: 10;
+}
+
+.room-image-nav:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.room-image-nav.prev {
+    left: 16px;
+}
+
+.room-image-nav.next {
+    right: 16px;
+}
+
+.room-image-counter {
+    text-align: center;
+    padding: 12px;
+    background: #f8fafc;
+    font-size: 14px;
+    color: #666;
+}
+
+/* 잔여 객실 수 정보 */
+.room-stock-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #ecfdf5;
+    border-radius: 8px;
+    color: #10b981;
+    font-size: 14px;
+}
+
+.room-stock-info i {
+    font-size: 18px;
+}
+
+.room-stock-info strong {
+    font-size: 18px;
+    color: #059669;
+}
+
+.room-info-header h5 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.room-type-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.room-info-details {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.room-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--gray-dark);
+}
+
+.room-detail i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+/* 숙박 일정 카드 */
+.stay-info-cards {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stay-info-card {
+    flex: 1;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.stay-info-label {
+    font-size: 13px;
+    color: var(--gray-medium);
+    margin-bottom: 8px;
+}
+
+.stay-info-date {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.stay-info-time {
+    font-size: 14px;
+    color: var(--primary-color);
+}
+
+.stay-info-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stay-info-arrow i {
+    font-size: 24px;
+    color: var(--gray-medium);
+}
+
+.nights-badge {
+    background: var(--primary-color);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* 투숙객 정보 섹션 컨테이너 */
+
+.guest-selector-container {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px !important; /* 안쪽 여백 완전 통일 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 내용물이 가운데 오게 해서 밸런스 유지 */
+    height: 100%; /* 부모 높이 꽉 채우기 */
+}
+
+/* 예상 도착 시간 컨테이너 */
+.arrival-time-container {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 27px !important; /* 안쪽 여백 완전 통일 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 내용물이 가운데 오게 해서 밸런스 유지 */
+    height: 100%; /* 부모 높이 꽉 채우기 */
+}
+
+/* 성인/아동/유아 각 행(Row) */
+.guest-selector-container .fw-bold {
+    font-size: 15px;
+    color: #1e293b;
+    display: block;
+}
+
+.guest-selector-container small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* +/- 버튼 그룹 (캡슐 스타일) */
+.guest-selector-container .input-group {
+    background: #ffffff;
+    border-radius: 50px; /* 둥근 캡슐 모양 */
+    padding: 2px;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* -, + 버튼 스타일 */
+.guest-selector-container .btn-outline-secondary {
+    border: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important; /* 완전 동그란 버튼 */
+    padding: 0;
+    line-height: 1;
+    font-size: 18px;
+    font-weight: 500;
+    color: #1a7f7f;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.guest-selector-container .btn-outline-secondary:hover {
+    background: #5ecece !important;
+    color: #156969;
+}
+
+/* 숫자 표시되는 인풋창 */
+.guest-selector-container .form-control {
+    border: none !important;
+    background: transparent !important;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1e293b;
+    width: 30px !important;
+    padding: 0 !important;
+    text-align: center;
+    box-shadow: none !important; /* 파란 테두리 제거 */
+}
+
+/* 최대 인원 안내 메시지 */
+#guestLimitNotice {
+    font-size: 12px;
+    color: #ef4444;
+    padding-left: 5px;
+}
+
+/* 예상 도착 시간 */
+#arrivalTime {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    padding: 10px;
+}
+.arrival-time-container {
+    justify-content: flex-start; 
+}
+
+/* 추가 옵션 섹션 전체 스타일링 */
+.additional-services {
+    display: grid;
+    grid-template-columns: 1fr; /* 2열에서 1열로 변경 */
+    gap: 12px;
+    margin-top: 16px;
+    width: 100%; /* 부모 너비에 맞춤 */
+}
+
+/* 개별 옵션 라벨 (카드 형태) */
+.service-option {
+    display: block;
+    cursor: pointer;
+    position: relative;
+}
+
+/* 체크박스 숨기기 (디자인된 카드만 보이게) */
+.service-option input[type="checkbox"] {
+    display: none;
+}
+
+/* 카드 본체 디자인 */
+.service-option-content {
+	background: #ffffff;
+    border: 1px solid #e5eef0;
+    border-radius: 12px;
+    padding: 16px 20px; /* 좌우 패딩을 넉넉히 */
+    display: flex;
+    justify-content: space-between; /* 이름은 왼쪽, 가격은 오른쪽 */
+    align-items: center;
+    transition: all 0.2s ease;
+    min-height: 80px; /* 최소 높이 확보 */
+}
+/* 체크되었을 때의 스타일 변화 */
+.service-option input[type="checkbox"]:checked + .service-option-content {
+    border-color: var(--primary-color); /* #1a7f7f */
+    background: #f0f9f9;
+    box-shadow: 0 4px 15px rgba(26, 127, 127, 0.1);
+}
+/* 텍스트가 아래로 떨어지지 않게 설정 */
+.service-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1; /* 남은 공간 다 차지 */
+}
+
+/* 체크 시 우측 상단에 작은 체크 아이콘 표시 (가상 요소) */
+.service-option input[type="checkbox"]:checked + .service-option-content::after {
+    content: '\F26E'; /* bootstrap icon check-circle-fill */
+    font-family: bootstrap-icons;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+/* 서비스 정보 텍스트 */
+.service-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    white-space: nowrap; /* ★ 글자 줄바꿈 방지 ★ */
+}
+
+.service-desc {
+    font-size: 13px;
+    color: var(--primary-light);
+    white-space: nowrap; /* 설명도 한 줄로 */
+}
+
+/* 가격 텍스트 */
+.service-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary-color);
+    background: #eefafa; /* 가격 뒤에 연한 배경 깔아주기 */
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+
+.service-option input[type="checkbox"]:checked + .service-option-content {
+    border-color: var(--secondary-color); /* #5ecece */
+    transform: translateY(-2px);
+}
+
+/* 반응형: 모바일에서는 1열로 */
+@media (max-width: 768px) {
+    .additional-services {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 요청사항 텍스트 영역 */
+#requests {
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    padding: 15px;
+    resize: none;
+    transition: all 0.2s;
+}
+
+#requests:focus {
+    border-color: var(--secondary-color); /* #5ecece */
+    box-shadow: 0 0 0 3px rgba(94, 206, 206, 0.1);
+    outline: none;
+}
+
+/* 빠른 요청사항 버튼(Chip) 디자인 */
+.quick-requests {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.quick-request-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-color); /* #1a7f7f */
+    margin-right: 4px;
+}
+
+.quick-request-btn {
+    background: #ffffff;
+    border: 1px solid var(--secondary-light); /* #7ed9d9 */
+    color: var(--primary-dark); /* #156969 */
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-request-btn:hover {
+    background: var(--secondary-light);
+    color: #ffffff;
+    border-color: var(--secondary-dark);
+}
+
+/* 결제 요약 - 숙소 이미지 */
+.summary-accommodation-image {
+    margin-bottom: 20px;
+}
+
+.summary-accommodation-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* 취소 규정 */
+.cancellation-policy {
+    margin-top: 16px;
+    padding: 16px;
+    background: #fef3c7;
+    border-radius: 8px;
+}
+
+.cancellation-policy h6 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #92400e;
+    margin: 0 0 12px 0;
+}
+
+.cancellation-policy ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.cancellation-policy li {
+    font-size: 12px;
+    color: #92400e;
+    margin-bottom: 4px;
+}
+
+.cancellation-policy li:last-child {
+    margin-bottom: 0;
+}
+
+/* 로그인 필요 안내 */
+.login-required-box {
+    background: white;
+    border-radius: 16px;
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.login-required-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+.login-required-icon i {
+    font-size: 48px;
+    color: var(--primary-color);
+}
+
+.login-required-box h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.login-required-box p {
+    font-size: 16px;
+    color: var(--gray-dark);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.login-required-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.login-required-buttons .btn {
+    min-width: 160px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--gray-medium);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--primary-color);
+}
+
+/* 약관 동의 섹션 컨테이너 */
+.agreement-list {
+    background: #f8fafb;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #eef2f6;
+}
+
+/* 전체 동의 스타일 (강조) */
+.agreement-item.all {
+    display: flex;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #edeff1;
+    cursor: pointer;
+}
+
+.agreement-item.all span {
+    font-size: 16px;
+    color: var(--primary-color); /* #1a7f7f */
+}
+
+/* 개별 항목 스타일 */
+.agreement-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.agreement-item span {
+    font-size: 14px;
+    color: #4a5568;
+    flex-grow: 1;
+    margin-left: 10px;
+}
+
+/* 체크박스 커스텀 디자인 (틸 컬러 포인트) */
+.agreement-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary-color); /* 체크 시 다크 틸 컬러 */
+    cursor: pointer;
+}
+
+/* '보기' 링크 스타일 */
+.agreement-link {
+    font-size: 12px;
+    color: #a0aec0;
+    text-decoration: underline;
+    margin-left: 10px;
+    transition: color 0.2s;
+}
+
+.agreement-link:hover {
+    color: var(--secondary-color); /* #5ecece */
+}
+
+/* 선택사항 텍스트 연하게 */
+#agreeMarketing + span {
+    color: #718096;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .login-required-box {
+        padding: 40px 20px;
+    }
+
+    .login-required-buttons {
+        flex-direction: column;
+    }
+
+    .login-required-buttons .btn {
+        width: 100%;
+    }
+
+    .accommodation-summary-card {
+        flex-direction: column;
+    }
+
+    .accommodation-summary-image img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .stay-info-cards {
+        flex-direction: column;
+    }
+
+    .stay-info-arrow {
+        flex-direction: row;
+    }
+
+    .stay-info-arrow i {
+        transform: rotate(90deg);
+    }
+}

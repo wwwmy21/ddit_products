@@ -1,0 +1,32 @@
+[core]
+	symlinks = false
+	repositoryformatversion = 0
+	filemode = false
+	logallrefupdates = true
+[remote "origin"]
+	url = https://github.com/delly-0096/MohaengSTS.git
+	fetch = +refs/heads/feature/nari:refs/remotes/origin/feature/nari
+[branch "260128/develop/nari2"]
+	remote = origin
+	merge = refs/heads/260128/develop/nari2
+	rebase = false
+[branch "260129/develop/nari"]
+	remote = origin
+	merge = refs/heads/260129/develop/nari
+	rebase = false
+[branch "260130/develop/nari"]
+	remote = origin
+	merge = refs/heads/260130/develop/nari
+	rebase = false
+[branch "260130/develop/nari2"]
+	remote = origin
+	merge = refs/heads/260130/develop/nari2
+	rebase = false
+[branch "260130/develop/nari3"]
+	remote = origin
+	merge = refs/heads/260130/develop/nari3
+	rebase = false
+[branch "260130/develop/nari4"]
+	remote = origin
+	merge = refs/heads/260130/develop/nari4
+	rebase = false

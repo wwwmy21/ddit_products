@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<list key="installedFeatures">
+		<item value="AnyEditTools:2.7.3.202502241151"/>
+		<item value="org.eclipse.buildship:3.1.10.v20240802-1314"/>
+		<item value="org.eclipse.egit.gitflow.feature:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.egit:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.epp.mpc:1.13.0.v20250816-1241"/>
+		<item value="org.eclipse.help:2.3.2300.v20250905-0730"/>
+		<item value="org.eclipse.jdt:3.20.300.v20250905-1111"/>
+		<item value="org.eclipse.jgit.gpg.bc:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.jgit.http.apache:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.jgit.lfs:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.jgit.ssh.apache:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.jgit:7.4.0.202509020913-r"/>
+		<item value="org.eclipse.jst.common.fproj.enablement.jdt:3.40.0.v202509230407"/>
+		<item value="org.eclipse.jst.enterprise_ui.feature:3.40.0.v202511232201"/>
+		<item value="org.eclipse.justj.openjdk.hotspot.jre.full:21.0.8.v20250724-1412"/>
+		<item value="org.eclipse.m2e.feature:2.9.1.20250811-2022"/>
+		<item value="org.eclipse.m2e.logback.feature:2.7.100.20250418-1315"/>
+		<item value="org.eclipse.m2e.wtp.feature:1.6.1.20231024-1618"/>
+		<item value="org.eclipse.mylyn.wikitext.feature:4.8.0.v20250823-0814"/>
+		<item value="org.eclipse.pde:3.16.400.v20250905-0730"/>
+		<item value="org.eclipse.platform:4.37.0.v20250905-0730"/>
+		<item value="org.eclipse.rcp:4.37.0.v20250905-0730"/>
+		<item value="org.eclipse.team.svn.core.feature:5.1.0.v20250305-0809"/>
+		<item value="org.eclipse.team.svn.feature:5.1.0.v20250305-0809"/>
+		<item value="org.eclipse.team.svn.nl1.feature:5.1.0.v20250305-0809"/>
+		<item value="org.eclipse.wst.common.fproj:3.40.0.v202510300123"/>
+		<item value="org.eclipse.wst.json_ui.feature:1.1.12.v202510300114"/>
+		<item value="org.eclipse.wst.web_ui.feature:3.40.0.v202511240030"/>
+		<item value="org.eclipse.wst.xml_ui.feature:3.40.0.v202510300114"/>
+		<item value="org.jboss.tools.m2e.wro4j.feature:1.2.1.202301111328"/>
+		<item value="org.sonatype.m2e.egit.feature:0.17.0.202209271423"/>
+	</list>
+	<section name="SmartImportWizard">
+		<item key="SmartImportRootWizardPage.STORE_HIDE_ALREADY_OPEN" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_CLOSE_IMPORTED" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_NESTED_PROJECTS" value="true"/>
+		<item key="SmartImportRootWizardPage.STORE_CONFIGURE_NATURES" value="true"/>
+		<list key="org.eclipse.ui.internal.wizards.datatransfer.SmartImportRootWizardPage.knownSources">
+			<item value="D:\A_TeachingMaterial\1git\workspaceSTScode\MohaengSTS"/>
+			<item value="D:\A_TeachingMaterial\1git\workspaceSTScode\MohaengSTS\MohaengSTS"/>
+		</list>
+		<section name="SmartImportWizard.dialogBounds">
+			<item key="DIALOG_X_ORIGIN" value="68"/>
+			<item key="DIALOG_Y_ORIGIN" value="-35"/>
+			<item key="DIALOG_WIDTH" value="888"/>
+			<item key="DIALOG_HEIGHT" value="629"/>
+			<item key="DIALOG_FONT_NAME" value="1|맑은 고딕|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|맑은 고딕"/>
+		</section>
+	</section>
+	<section name="org.eclipse.ui.dialogs.FilteredResourcesSelectionDialog">
+		<item key="ShowStatusLine" value="true"/>
+		<item key="History" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#x0D;&#x0A;&lt;History&gt;&#x0D;&#x0A;&lt;historyRootNode&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/util/JwtProperties.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/util/TokenProvider.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/security/CustomUserDetails.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/mailapi/service/MailService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/payment/service/IPaymentService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/community/talkList.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/login/service/MemberServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/tour/vo/TripProdVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/community/comment.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/TripRecordVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/PaymentVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/mypage/point/service/IPointService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/mypage/point/mapper/IPointMapper.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/login/service/CustomOAuth2UserService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/member_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/report/controller/ReportApiController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/admin/report/controller/AdminReportController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/report_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/MemberVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/report/mapper/IReportMapper.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/admin/report/mapper/IAReportMapper.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/security/CustomUserDetailsService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/config/SecurityConfig.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/BoardVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/CommentsVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/CommentVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/admin/point/service/APointServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/PointSummaryVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/mypage/point/controller/PointController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/PointDetailsVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/PointSearchVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/mypage/point/service/PointServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/point_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/admin/aPoint_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/admin/point/controller/AdminPointController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/community/travellog/record/controller/TripRecordApiController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/community/travellog/record/controller/TripRecordPageController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/community/travellog/record/service/TripRecordServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/tripRecord_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/product/review/service/ProdReviewServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/report/service/ReportServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/report/service/IReportService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/admin/report/service/IAReportService.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/admin/report/service/AReportServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/vo/ReportVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/admin/aReport_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/support/faq.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/resources/css/support.css&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/resources/js/common.js&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/common/header.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/payment/service/PaymentServiceImpl.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/support/faq/controller/AdminFaqController.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/mypage/inquiries.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/support/inquiry.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/webapp/WEB-INF/views/mypage/points.jsp&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/java/kr/or/ddit/mohaeng/product/review/vo/ProdReviewVO.java&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/faq_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/inquiry_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/inquiryA_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;infoNode path=&quot;/MohaengSTS/src/main/resources/mybatis/mapper/prodReview_Mapper.xml&quot; type=&quot;1&quot;/&gt;&#x0D;&#x0A;&lt;/historyRootNode&gt;&#x0D;&#x0A;&lt;/History&gt;"/>
+		<item key="ShowDerived" value="false"/>
+		<item key="FilterByLocation" value="false"/>
+		<item key="WorkingSet" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#x0D;&#x0A;&lt;workingSet workingSetName=&quot;&quot;/&gt;"/>
+		<section name="DialogBoundsSettings">
+			<item key="DIALOG_HEIGHT" value="771"/>
+			<item key="DIALOG_WIDTH" value="600"/>
+			<item key="DIALOG_X_ORIGIN" value="362"/>
+			<item key="DIALOG_Y_ORIGIN" value="139"/>
+			<item key="DIALOG_FONT_NAME" value="1|맑은 고딕|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|맑은 고딕"/>
+		</section>
+	</section>
+	<section name="CleanDialogSettings">
+		<item key="TOGGLE_SELECTED" value="false"/>
+		<item key="DIALOG_WIDTH" value="500"/>
+		<item key="DIALOG_HEIGHT" value="389"/>
+		<item key="DIALOG_FONT_NAME" value="1|맑은 고딕|9.0|0|WINDOWS|1|-12|0|0|0|400|0|0|0|1|0|0|0|0|맑은 고딕"/>
+		<item key="BUILD_NOW" value="true"/>
+		<item key="BUILD_ALL" value="true"/>
+	</section>
+</section>

@@ -1,0 +1,268 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+
+<c:set var="pageTitle" value="자주 묻는 질문" />
+<c:set var="pageCss" value="support" />
+
+<%@ include file="../common/header.jsp" %>
+
+<div class="support-page">
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="support-header">
+            <h1><i class="bi bi-question-circle me-3"></i>자주 묻는 질문</h1>
+            <p>궁금하신 내용을 찾아보세요</p>
+        </div>
+
+        <!-- 고객지원 네비게이션 -->
+        <div class="support-nav">
+            <a href="${pageContext.request.contextPath}/support/faq" class="support-nav-item active">
+                <i class="bi bi-question-circle me-2"></i>FAQ
+            </a>
+            <a href="${pageContext.request.contextPath}/support/notice" class="support-nav-item">
+                <i class="bi bi-megaphone me-2"></i>공지사항
+            </a>
+            <a href="${pageContext.request.contextPath}/support/inquiry" class="support-nav-item">
+                <i class="bi bi-chat-dots me-2"></i>1:1 문의
+            </a>
+        </div>
+
+        <div class="faq-container">
+            <!-- 검색 -->
+            <div class="faq-search">
+                <div class="faq-search-input">
+                    <input type="text" placeholder="궁금한 내용을 검색해보세요" id="faqSearch">
+                    <button class="btn btn-primary" onclick="searchFaqServer()">
+                        <i class="bi bi-search me-2"></i>검색
+                    </button>
+                </div>
+            </div>
+
+            <!-- 카테고리 -->
+            <div class="faq-categories">
+                <button class="faq-category active" data-category="all">전체</button>
+                <button class="faq-category" data-category="account">회원/계정</button>
+                <button class="faq-category" data-category="schedule">일정/예약</button>
+                <button class="faq-category" data-category="payment">결제/환불</button>
+                <button class="faq-category" data-category="point">포인트</button>
+                <button class="faq-category" data-category="service">서비스 이용</button>
+            </div>
+
+            <!-- FAQ 리스트 -->
+            <div class="faq-list">
+                <c:choose>
+                    <c:when test="${empty faqList}">
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 48px; color: var(--gray-light);"></i>
+                            <p class="text-muted mt-3">등록된 FAQ가 없습니다.</p>
+                        </div>
+                    </c:when>
+                    <c:otherwise>
+                        <c:forEach items="${faqList}" var="faq">
+                            <div class="faq-item" data-category="${faq.faqCategoryCd}" data-id="${faq.faqNo}">
+                                <div class="faq-question">
+                                    <div class="faq-question-text">
+                                        <span class="badge
+                                            <c:choose>
+                                                <c:when test="${faq.faqCategoryCd == 'account'}">bg-info</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'schedule'}">bg-success</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'payment'}">bg-warning text-dark</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'point'}">bg-primary</c:when>
+                                                <c:otherwise>bg-secondary</c:otherwise>
+                                            </c:choose>
+                                        ">
+                                            <c:choose>
+                                                <c:when test="${faq.faqCategoryCd == 'account'}">회원/계정</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'schedule'}">일정/예약</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'payment'}">결제/환불</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'point'}">포인트</c:when>
+                                                <c:when test="${faq.faqCategoryCd == 'service'}">서비스 이용</c:when>
+                                                <c:otherwise>기타</c:otherwise>
+                                            </c:choose>
+                                        </span>
+                                        ${faq.faqTitle}
+                                    </div>
+                                    <i class="bi bi-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>${faq.faqContent}</p>
+                                </div>
+                            </div>
+                        </c:forEach>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+
+            <!-- 추가 문의 안내 -->
+            <div class="text-center mt-5">
+                <p class="text-muted mb-3">원하는 답변을 찾지 못하셨나요?</p>
+                <a href="${pageContext.request.contextPath}/support/inquiry" class="btn btn-outline btn-lg">
+                    <i class="bi bi-chat-dots me-2"></i>1:1 문의하기
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 1. 중복 선언 방지: 존재하지 않을 때만 선언하거나 var 사용
+if (typeof contextPath === 'undefined') {
+    var contextPath = '${pageContext.request.contextPath}';
+}
+
+let originalFaqList = [];
+let isServerSearching = false;
+
+// 페이지 로드 시 초기화
+document.addEventListener('DOMContentLoaded', function() {
+    // 원본 리스트 저장
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(item => {
+        originalFaqList.push({
+            element: item.cloneNode(true),
+            category: item.dataset.category,
+            id: item.dataset.id
+        });
+    });
+
+    // 초기 이벤트 바인딩
+    bindAccordionEvents();
+});
+
+// 카테고리명 반환 유틸
+function getCategoryName(code) {
+    const categories = {
+        'account': '회원/계정',
+        'schedule': '일정/예약',
+        'payment': '결제/환불',
+        'point': '포인트',
+        'service': '서비스 이용'
+    };
+    return categories[code] || '기타';
+}
+
+// 배지 클래스 반환 유틸
+function getBadgeClass(code) {
+    const badges = {
+        'account': 'bg-info',
+        'schedule': 'bg-success',
+        'payment': 'bg-warning text-dark',
+        'point': 'bg-primary',
+        'service': 'bg-secondary'
+    };
+    return badges[code] || 'bg-secondary';
+}
+
+// 아코디언 이벤트 바인딩
+function bindAccordionEvents() {
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.removeEventListener('click', handleAccordionClick);
+        question.addEventListener('click', handleAccordionClick);
+    });
+}
+
+// 아코디언 클릭 핸들러 (통합본)
+function handleAccordionClick(e) {
+    const item = this.closest('.faq-item');
+    const wasActive = item.classList.contains('active');
+
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+    if (!wasActive) {
+        item.classList.add('active');
+        const faqNo = item.dataset.id;
+        if (faqNo) {
+            fetch((contextPath + '/support/faq/' + faqNo + '/views').replace(/\/+/g, '/'), {
+                method: 'PATCH'
+            }).catch(err => console.error('조회수 요청 실패:', err));
+        }
+    }
+}
+
+// 서버 검색 실행
+function searchFaqServer() {
+    const keyword = document.getElementById('faqSearch').value.trim();
+    if (!keyword) {
+        alert('검색어를 입력해주세요.');
+        return;
+    }
+
+    isServerSearching = true;
+    const searchUrl = (contextPath + '/support/faq/search?keyword=' + encodeURIComponent(keyword)).replace(/\/+/g, '/');
+
+    fetch(searchUrl)
+        .then(res => res.json())
+        .then(data => {
+            console.log('실제 서버 데이터 구조 확인:', data); // <-- 여기서 데이터 필드명을 확인하세요!
+
+            if (!data || data.length === 0) {
+                document.querySelector('.faq-list').innerHTML = `
+                    <div class="text-center py-5">
+                        <p class="text-muted">"${keyword}"에 대한 검색 결과가 없습니다.</p>
+                        <button class="btn btn-primary mt-3" onclick="resetSearch()">전체 보기</button>
+                    </div>`;
+            } else {
+                renderFaqList(data);
+            }
+
+            // 카테고리 '전체' 활성화
+            document.querySelectorAll('.faq-category').forEach(c => c.classList.remove('active'));
+            document.querySelector('.faq-category[data-category="all"]').classList.add('active');
+            isServerSearching = false;
+        })
+        .catch(err => {
+            console.error('검색 오류:', err);
+            isServerSearching = false;
+        });
+}
+
+// 리스트 렌더링
+function renderFaqList(faqList) {
+    const container = document.querySelector('.faq-list');
+    let html = '';
+
+    faqList.forEach(faq => {
+        // 서버 데이터 필드명이 다를 경우를 대비 (콘솔 확인 후 수정 필요할 수 있음)
+        const title = faq.faqTitle || faq.title || '제목 없음';
+        const content = faq.faqContent || faq.content || '내용 없음';
+        const category = faq.faqCategoryCd || faq.categoryCd || 'etc';
+        const id = faq.faqNo || faq.no || '';
+
+        html += `
+            <div class="faq-item" data-category="${category}" data-id="${id}">
+                <div class="faq-question">
+                    <div class="faq-question-text">
+                        <span class="badge ${getBadgeClass(category)}">${getCategoryName(category)}</span>
+                        ${title}
+                    </div>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>${content}</p>
+                </div>
+            </div>`;
+    });
+
+    container.innerHTML = html;
+    bindAccordionEvents();
+}
+
+// 검색 초기화
+function resetSearch() {
+    document.getElementById('faqSearch').value = '';
+    const container = document.querySelector('.faq-list');
+    container.innerHTML = '';
+    originalFaqList.forEach(item => container.appendChild(item.element.cloneNode(true)));
+    bindAccordionEvents();
+    isServerSearching = false;
+}
+
+// 엔터키 처리
+document.getElementById('faqSearch').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') searchFaqServer();
+});
+</script>
+
+<c:set var="pageJs" value="support" />
+<%@ include file="../common/footer.jsp" %>
